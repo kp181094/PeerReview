@@ -1,0 +1,282 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider  = "postgresql"
+  url       = env("DATABASE_URL")
+  directUrl = env("DIRECT_URL")
+}
+
+model User {
+  id        String      @id @default(cuid())
+  name      String
+  username  String      @unique
+  email     String      @unique
+  password  String
+  bio       String?
+  xp        Int         @default(0)
+  createdAt DateTime    @default(now())
+
+  // Plan is cached directly on the user (rather than derived by querying
+  // Subscription every time) so checking "can this user upload another
+  // resume?" is a single cheap read, not a join, on every request that
+  // needs it. There's only one paid tier (LIFETIME) and it doesn't expire —
+  // planExpiresAt is null for both a free user and a lifetime user; see
+  // lib/plans.ts#getEffectivePlanTier for how those two null cases are
+  // told apart (planTier itself is what decides it once it's not FREE).
+  planTier      PlanTier @default(FREE)
+  planExpiresAt DateTime?
+
+  // Email verification — see lib/email-verification.ts. Unverified users
+  // can still log in and upload their own resumes (that only affects
+  // them), but can't write reviews/comments on other people's resumes
+  // until verified — that's the surface where fake accounts do the most
+  // damage to community trust.
+  emailVerified Boolean @default(false)
+
+  resumes       Resume[]
+  reviews       Review[]
+  comments      Comment[]
+  xpLogs        XPLog[]
+  badges        UserBadge[]
+  votes         HelpfulVote[]
+  applications  JobApplication[]
+  subscriptions Subscription[]
+  verificationTokens EmailVerificationToken[]
+
+  @@index([xp])
+}
+
+model EmailVerificationToken {
+  id        String   @id @default(cuid())
+  token     String   @unique
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  expiresAt DateTime
+  createdAt DateTime @default(now())
+
+  @@index([userId])
+}
+
+model Resume {
+  id          String          @id @default(cuid())
+  title       String
+  targetRole  String?
+  isPublic    Boolean         @default(true)
+  isAnonymous Boolean         @default(false)
+  ownerId     String
+  owner       User            @relation(fields: [ownerId], references: [id])
+  versions    ResumeVersion[]
+  createdAt   DateTime        @default(now())
+
+  // Denormalized copy of the current version's AI overall score. Updated
+  // whenever a new version is scored (see app/resumes/new/actions.ts and
+  // app/resumes/[id]/actions.ts). This exists purely so the showcase page
+  // can sort/paginate "top rated resumes" as a single indexed database
+  // query instead of loading every public resume into memory to sort in
+  // JavaScript — the latter doesn't scale past a few hundred resumes.
+  latestScore Int?
+
+  @@index([ownerId])
+  @@index([isPublic, createdAt])
+  @@index([isPublic, latestScore])
+}
+
+model ResumeVersion {
+  id            String     @id @default(cuid())
+  resumeId      String
+  resume        Resume     @relation(fields: [resumeId], references: [id], onDelete: Cascade)
+  versionNumber Int
+  content       String
+  fileName      String?
+  fileMime      String?
+  fileData      Bytes?
+  changeNote    String?
+  createdAt     DateTime   @default(now())
+
+  // Set only for versions created through the template builder (as
+  // opposed to an uploaded file). builderData is the raw ResumeData JSON
+  // (see lib/resume-builder/types.ts) — keeping it lets the person reopen
+  // the builder and keep editing later, rather than the structured data
+  // being lost the moment it's flattened into `content` and a PDF.
+  templateId    String?
+  builderData   String?
+
+  reviews       Review[]
+  comments      Comment[]
+  score         Score?
+
+  @@index([resumeId])
+}
+
+model Score {
+  id           String        @id @default(cuid())
+  versionId    String        @unique
+  version      ResumeVersion @relation(fields: [versionId], references: [id], onDelete: Cascade)
+  overall      Int
+  ats          Int
+  grammar      Int
+  projects     Int
+  experience   Int
+  skills       Int
+  design       Int
+  achievements Int
+  completeness Int
+  suggestions  String // JSON-encoded string array
+  createdAt    DateTime      @default(now())
+
+  @@index([overall])
+}
+
+model Review {
+  id           String        @id @default(cuid())
+  versionId    String
+  version      ResumeVersion @relation(fields: [versionId], references: [id], onDelete: Cascade)
+  reviewerId   String
+  reviewer     User          @relation(fields: [reviewerId], references: [id])
+  overall      Int
+  ats          Int
+  design       Int
+  projects     Int
+  experience   Int
+  skills       Int
+  grammar      Int
+  achievements Int
+  summary      String
+  helpfulCount Int           @default(0)
+  createdAt    DateTime      @default(now())
+
+  votes        HelpfulVote[]
+
+  @@index([versionId])
+  @@index([reviewerId])
+}
+
+model HelpfulVote {
+  id       String @id @default(cuid())
+  reviewId String
+  review   Review @relation(fields: [reviewId], references: [id], onDelete: Cascade)
+  userId   String
+  user     User   @relation(fields: [userId], references: [id])
+
+  @@unique([reviewId, userId])
+  @@index([userId])
+}
+
+model Comment {
+  id        String        @id @default(cuid())
+  versionId String
+  version   ResumeVersion @relation(fields: [versionId], references: [id], onDelete: Cascade)
+  authorId  String
+  author    User          @relation(fields: [authorId], references: [id])
+  highlight String
+  content   String
+  createdAt DateTime      @default(now())
+
+  @@index([versionId])
+  @@index([authorId])
+}
+
+model XPLog {
+  id        String   @id @default(cuid())
+  userId    String
+  user      User     @relation(fields: [userId], references: [id])
+  action    String
+  amount    Int
+  createdAt DateTime @default(now())
+
+  @@index([userId, action, createdAt])
+}
+
+model Badge {
+  id          String      @id @default(cuid())
+  name        String      @unique
+  description String
+  minXP       Int
+  users       UserBadge[]
+}
+
+model UserBadge {
+  id       String   @id @default(cuid())
+  userId   String
+  user     User     @relation(fields: [userId], references: [id])
+  badgeId  String
+  badge    Badge    @relation(fields: [badgeId], references: [id])
+  earnedAt DateTime @default(now())
+
+  @@unique([userId, badgeId])
+  @@index([userId])
+}
+
+enum ApplicationStatus {
+  SAVED
+  APPLIED
+  INTERVIEWING
+  OFFER
+  REJECTED
+}
+
+model JobApplication {
+  id               String            @id @default(cuid())
+  userId           String
+  user             User              @relation(fields: [userId], references: [id], onDelete: Cascade)
+  company          String
+  role             String
+  jobUrl           String?
+  jobDescription   String
+  status           ApplicationStatus @default(SAVED)
+  matchScore       Int?
+  matchedKeywords  String? // JSON-encoded string array
+  missingKeywords  String? // JSON-encoded string array
+  notes            String?
+  resumeSnapshot   String? // plain-text resume content used for the match, kept for reference
+  createdAt        DateTime          @default(now())
+  updatedAt        DateTime          @updatedAt
+
+  @@index([userId, status])
+}
+
+enum PlanTier {
+  FREE
+  LIFETIME
+}
+
+enum PaymentStatus {
+  CREATED
+  PAID
+  FAILED
+}
+
+// One row per checkout attempt/completed payment. A "subscription" here is
+// deliberately simple: paying grants a fixed-length access window (30 days)
+// rather than an auto-renewing mandate — see lib/razorpay.ts for why, and
+// how to upgrade to Razorpay's recurring Subscriptions API later if you
+// want auto-renewal instead of "pay again before it expires."
+model Subscription {
+  id                String        @id @default(cuid())
+  userId            String
+  user              User          @relation(fields: [userId], references: [id], onDelete: Cascade)
+  tier              PlanTier
+  razorpayOrderId   String        @unique
+  razorpayPaymentId String?
+  amountPaise       Int
+  status            PaymentStatus @default(CREATED)
+  startsAt          DateTime?
+  expiresAt         DateTime?
+  createdAt         DateTime      @default(now())
+
+  @@index([userId, status])
+}
+
+// Backs lib/rate-limit.ts. Deliberately a plain table instead of Redis —
+// this way rate limiting works correctly across multiple server instances
+// (they all see the same Postgres) without adding a separate service to
+// run and pay for. The row for a given key is updated with a single
+// atomic INSERT ... ON CONFLICT, so concurrent requests from the same
+// user/IP can't race each other into an inflated count.
+model RateLimitEntry {
+  key     String   @id
+  count   Int      @default(1)
+  resetAt DateTime
+}
