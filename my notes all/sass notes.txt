@@ -1,0 +1,9 @@
+saas/scss 
+-npm create react app(CRA)
+-npm install --save node-sass (to install sass)
+-@import "~bootstrap/scss/bootstrap"; - App.scss file
+use this to add in App.scss file
+-import this App.scss file in App.js to apply styles
+-we can override react-bootstrap classes directly
+
+file/folder->documents/reactv18/react-demo

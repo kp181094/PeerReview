@@ -1,0 +1,138 @@
+export {} //it treats as scripts and not module-has own scope use export
+let message = "welcome back";
+console.log(message)
+
+let x = 10;
+const title = "Typescript"
+
+//variable types in TS - string,booelan and number subtypes- null and undefined
+
+let isRegistered : boolean = true;
+let name : string = "Pooja";
+let age : number = 25;
+
+let sentence :string = `My name is ${name} my age is ${age} i am new to Typescript`
+console.log(sentence)
+
+//null and undefined
+
+let n : null = null;
+let u : undefined = undefined;
+
+//we can only asign null and undefined type to strings  and boolean type
+
+// let isNew :boolean = null;
+// let myName : string = undefined;
+
+//arrays 
+
+let list1 :number[]=[1,5,4,8] // way of writing array in TS
+let list2 :Array<number> = [1,5,4,8]
+
+//tuples
+//Tuple type
+//In arrays we need to have items of different data type in such case we use it,
+// it should match the position of data type given with actual value or  else it will give error
+
+let newArray : [number,string] = [25,"pooja"];
+
+//enum
+//numbering starts with 0, but we can initialize starting value with any number
+ enum Color {
+  Red, gree ,blue
+ }
+  let c : Color = Color.Red
+  console.log(c)
+
+  //Any
+  let something: any = "Hello World!"; 
+something = 23;
+something = true;
+console.log(something)
+
+//Union type
+//we can assign more than one type fr single varibale
+let multivalueType : number | boolean ;
+ multivalueType = 45;
+ multivalueType = true;
+
+
+ //Functions in TS using type
+//return type is specified as "number"
+ function add (num1:number, num2:number):number{
+    return num1 + num2;
+ }
+ add(2,5);
+ 
+console.log( add(2,5))
+
+//function is TS can have optional parameters using ?,
+//optional params should be always after required parameters
+
+function add2 (num1:number, num2?:number):number{
+    return num1 
+ }
+//  add2(2,5);
+ 
+console.log( add2(2))
+
+//default params in function
+
+function add3 (num1:number, num2:number = 30):number{
+    return num1 + num2;
+ }
+//  add2(2,5);
+ 
+console.log( add3(2))
+
+//interfaces in TS
+ interface Person {
+    firstName:string,
+    lastName ?:string
+ }
+
+ function fullname(person:Person){
+    console.log(`${person.firstName} ${person.lastName}`)
+ }
+
+ let p ={
+    firstName : "pooja",
+    lastName :"kamble"
+ }
+
+ fullname(p)
+
+
+ // Classes
+
+class Employee {
+    employeeName: string;
+  
+    constructor(name: string) {
+      this.employeeName = name;
+    }
+  
+    greet() {
+      console.log('Good morning ' + this.employeeName);
+    }
+  }
+  
+  let emp1 = new Employee('Vishwas');
+  console.log(emp1.employeeName);
+  emp1.greet();
+
+  //class inheritance
+  class Manager extends Employee{
+    constructor(managerName: string) {
+      super(managerName);
+    }
+    delegateWork() {
+      console.log('Manager delgating tasks' + this.employeeName);
+    }
+  }
+  
+  let m1 = new Manager('Bruce');
+  m1.delegateWork();
+  m1.greet();
+  console.log(m1.employeeName);
+  

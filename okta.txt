@@ -1,0 +1,8 @@
+Ash@infy199869
+ashwini_mg@infosys.com
+
+
+https://nib-cogni2-okta.auth.ap-southeast-2.amazoncognito.com/login?client_id=66o6a5qni79j6b7ihr5m8qoaj2&response_type=code&scope=aws.cognito.signin.user.admin+email+openid+profile&redirect_uri=http://localhost:3000/callback/
+
+
+
