@@ -28,17 +28,17 @@ export default function ReviewForm({
 
   if (submitted) {
     return (
-      <div className="border border-line rounded-md p-5 bg-paperdim text-center">
+      <div className="panel p-5 text-center">
         <p className="text-sm text-add font-medium">Review submitted — thanks for the feedback.</p>
       </div>
     );
   }
 
   return (
-    <form action={formAction} className="border border-line rounded-md p-5 bg-paperdim">
-      <h3 className="font-display font-semibold mb-3">Leave a review</h3>
+    <form action={formAction} className="panel p-5">
+      <h3 className="text-title mb-3">Leave a review</h3>
 
-      <div className="divide-y divide-line/60">
+      <div className="divide-y divide-[rgba(255,255,255,0.06)]/60">
         {CATEGORIES.map(([key, label]) => (
           <div key={key}>
             <input type="hidden" name={key} value={ratings[key]} />
@@ -68,7 +68,7 @@ export default function ReviewForm({
 
       <button
         disabled={pending}
-        className="mt-3 bg-accent-gradient text-bg px-4 py-2 rounded-full text-sm font-medium hover:opacity-90 transition-opacity disabled:opacity-50"
+        className="btn btn-primary btn-sm mt-3"
       >
         {pending ? "Submitting…" : "Submit review (+25 XP)"}
       </button>

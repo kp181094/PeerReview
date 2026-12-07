@@ -25,15 +25,15 @@ export default function AIRewriteWidget() {
   }
 
   return (
-    <div className="border border-line rounded-md p-4 bg-paperdim">
-      <h3 className="font-display font-semibold mb-1">AI rewrite</h3>
+    <div className="panel p-4">
+      <h3 className="text-title mb-1">AI rewrite</h3>
       <p className="text-xs text-inkmuted mb-3">Paste a weak bullet point and get an instant rewrite suggestion.</p>
       <textarea
         value={input}
         onChange={(e) => setInput(e.target.value)}
         rows={2}
         placeholder="Built an ecommerce website."
-        className="w-full border border-line rounded py-2 px-3 text-sm bg-paperdim font-mono"
+        className="input font-mono"
       />
       <button
         onClick={rewrite}

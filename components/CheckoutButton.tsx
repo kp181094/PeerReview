@@ -105,7 +105,7 @@ export default function CheckoutButton({
       <button
         onClick={handleCheckout}
         disabled={loading}
-        className="w-full bg-accent-gradient text-bg px-4 py-2.5 rounded-full font-medium text-sm hover:opacity-90 transition-opacity disabled:opacity-50"
+        className="btn btn-primary btn-sm btn-block"
       >
         {loading ? "Opening checkout…" : label}
       </button>

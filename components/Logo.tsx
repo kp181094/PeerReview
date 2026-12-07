@@ -47,7 +47,7 @@ export default function Logo({ size = "md", showWordmark = true, className = "" 
       </span>
 
       {showWordmark && (
-        <span className={`font-display font-semibold tracking-tight ${text}`}>
+        <span className={`font-display font-semibold tracking-[-0.025em] ${text}`}>
           <span className="text-text">Peer</span>
           <span className="text-textMuted">Review</span>
         </span>

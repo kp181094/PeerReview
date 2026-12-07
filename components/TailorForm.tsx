@@ -62,7 +62,7 @@ export default function TailorForm({ resumeId }: { resumeId: string }) {
   return (
     <div className="space-y-6">
       <form onSubmit={handleSubmit} className="space-y-4">
-        <div className="border-2 border-dashed border-line rounded-md p-4 text-center bg-paperdim">
+        <div className="rounded-xl p-5 text-center bg-surface/60 shadow-[inset_0_0_0_1px_rgba(255,255,255,0.08)]">
           <label className="cursor-pointer">
             <span className="block text-sm font-medium">
               {fileName ? fileName : "Upload the job posting (PDF, DOCX, or TXT)"}
@@ -93,16 +93,16 @@ export default function TailorForm({ resumeId }: { resumeId: string }) {
 
         <button
           disabled={loading}
-          className="bg-accent-gradient text-bg px-5 py-2.5 rounded-full font-medium text-sm hover:opacity-90 transition-opacity disabled:opacity-50"
+          className="btn btn-primary btn-sm"
         >
           {loading ? "Checking…" : "Check against this resume"}
         </button>
       </form>
 
       {result && (
-        <div className="border border-line rounded-md p-6 bg-surface space-y-6">
+        <div className="panel p-6 bg-surface space-y-6">
           <div className="flex items-center gap-4">
-            <span className={`font-display text-4xl font-semibold ${scoreColor(result.match.score)}`}>
+            <span className={`text-display-lg ${scoreColor(result.match.score)}`}>
               {result.match.score}%
             </span>
             <p className="text-sm text-inkmuted">
@@ -118,10 +118,10 @@ export default function TailorForm({ resumeId }: { resumeId: string }) {
 
           {result.suggestions.skillsToConsider.length > 0 && (
             <div>
-              <h3 className="font-display font-semibold text-sm mb-2">Consider adding to your Skills line</h3>
+              <h3 className="text-body-sm font-semibold mb-2">Consider adding to your Skills line</h3>
               <div className="flex flex-wrap gap-1.5">
                 {result.suggestions.skillsToConsider.map((k) => (
-                  <span key={k} className="commit-tag text-xs px-2.5 py-1 rounded-full diff-del">{k}</span>
+                  <span key={k} className="badge badge-danger">{k}</span>
                 ))}
               </div>
             </div>
@@ -129,10 +129,10 @@ export default function TailorForm({ resumeId }: { resumeId: string }) {
 
           {result.suggestions.phrasesToWeaveIn.length > 0 && (
             <div>
-              <h3 className="font-display font-semibold text-sm mb-2">Consider working into a bullet point</h3>
+              <h3 className="text-body-sm font-semibold mb-2">Consider working into a bullet point</h3>
               <div className="flex flex-wrap gap-1.5">
                 {result.suggestions.phrasesToWeaveIn.map((k) => (
-                  <span key={k} className="commit-tag text-xs px-2.5 py-1 rounded-full diff-del">{k}</span>
+                  <span key={k} className="badge badge-danger">{k}</span>
                 ))}
               </div>
             </div>
@@ -140,16 +140,16 @@ export default function TailorForm({ resumeId }: { resumeId: string }) {
 
           {result.match.matchedKeywords.length > 0 && (
             <div>
-              <h3 className="font-display font-semibold text-sm mb-2">Already covered</h3>
+              <h3 className="text-body-sm font-semibold mb-2">Already covered</h3>
               <div className="flex flex-wrap gap-1.5">
                 {result.match.matchedKeywords.slice(0, 15).map((k) => (
-                  <span key={k} className="commit-tag text-xs px-2.5 py-1 rounded-full diff-add">{k}</span>
+                  <span key={k} className="badge badge-signal">{k}</span>
                 ))}
               </div>
             </div>
           )}
 
-          <p className="text-xs text-textFaint border-t border-line pt-4">
+          <p className="text-xs text-textFaint shadow-[inset_0_1px_0_0_rgba(255,255,255,0.06)] pt-4">
             Want to keep track of this application once you apply?{" "}
             <Link href="/applications" className="text-accent-light hover:underline">Log it in your job tracker →</Link>
           </p>

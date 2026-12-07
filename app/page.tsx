@@ -17,9 +17,9 @@ export default async function HomePage() {
           <div className="grid lg:grid-cols-12 gap-16 lg:gap-10 items-center">
             {/* Copy column */}
             <div className="lg:col-span-6">
-              <p className="overline">Resume review · AI + real people</p>
+              <p className="eyebrow">Resume review · AI + real people</p>
 
-              <h1 className="font-serif text-[2.6rem] leading-[1.06] sm:text-[3.4rem] sm:leading-[1.04] tracking-tight mt-5">
+              <h1 className="text-display-lg sm:text-display-xl mt-6 max-w-[15ch]">
                 Nobody tells you why
                 <br className="hidden sm:block" /> you got rejected.
               </h1>
@@ -33,7 +33,7 @@ export default async function HomePage() {
               <div className="mt-9 flex flex-wrap items-center gap-x-6 gap-y-4">
                 <Link
                   href="/register"
-                  className="bg-text text-bg px-6 py-3.5 rounded-xl font-medium text-[0.9375rem] hover:bg-white transition-colors duration-200"
+                  className="btn btn-primary btn-lg"
                 >
                   Upload your resume — free
                 </Link>
@@ -79,8 +79,8 @@ export default async function HomePage() {
       {/* ── How it works ────────────────────────────────────────────────── */}
       <section className="relative max-w-6xl mx-auto px-6 py-24 sm:py-28">
         <div className="max-w-2xl">
-          <p className="overline">How it works</p>
-          <h2 className="font-serif text-3xl sm:text-[2.5rem] leading-[1.1] tracking-tight mt-4">
+          <p className="eyebrow">How it works</p>
+          <h2 className="text-display-md sm:text-display-lg mt-4">
             Three rounds, and it stops sounding like everyone else&rsquo;s.
           </h2>
         </div>
@@ -109,8 +109,8 @@ export default async function HomePage() {
         <div className="bg-surface/40">
           <div className="max-w-6xl mx-auto px-6 py-24 sm:py-28">
             <div className="max-w-2xl">
-              <p className="overline">The whole search</p>
-              <h2 className="font-serif text-3xl sm:text-[2.5rem] leading-[1.1] tracking-tight mt-4">
+              <p className="eyebrow">The whole search</p>
+              <h2 className="text-display-md sm:text-display-lg mt-4">
                 A resume checker is the easy part.
               </h2>
               <p className="text-inkmuted mt-5 text-[1.0625rem] leading-relaxed">
@@ -159,8 +159,8 @@ export default async function HomePage() {
       <section className="relative max-w-6xl mx-auto px-6 py-24 sm:py-28">
         <div className="grid lg:grid-cols-12 gap-12 lg:gap-16">
           <div className="lg:col-span-5">
-            <p className="overline">The scorecard</p>
-            <h2 className="font-serif text-3xl sm:text-[2.5rem] leading-[1.1] tracking-tight mt-4">
+            <p className="eyebrow">The scorecard</p>
+            <h2 className="text-display-md sm:text-display-lg mt-4">
               Seven things, rated separately.
             </h2>
             <p className="text-inkmuted mt-5 leading-relaxed">
@@ -196,8 +196,8 @@ export default async function HomePage() {
         <div className="bg-surface/40">
           <div className="max-w-6xl mx-auto px-6 py-24 sm:py-28 grid lg:grid-cols-2 gap-14 lg:gap-20 items-center">
             <div>
-              <p className="overline">Reviewers</p>
-              <h2 className="font-serif text-3xl sm:text-[2.5rem] leading-[1.1] tracking-tight mt-4">
+              <p className="eyebrow">Reviewers</p>
+              <h2 className="text-display-md sm:text-display-lg mt-4">
                 Good feedback is worth something.
               </h2>
               <p className="text-inkmuted mt-5 leading-relaxed">
@@ -218,8 +218,8 @@ export default async function HomePage() {
 
             <div className="panel shadow-lifted p-7">
               <div className="flex items-baseline justify-between">
-                <span className="font-display font-semibold text-[0.9375rem]">Resume Mentor</span>
-                <span className="font-mono text-xs text-textMuted">820 XP</span>
+                <span className="text-title">Resume Mentor</span>
+                <span className="font-mono num text-xs text-textMuted">820 XP</span>
               </div>
               <div className="h-1.5 w-full bg-surface3 rounded-full overflow-hidden mt-4">
                 <div className="h-full bg-signal rounded-full" style={{ width: "82%" }} />
@@ -242,7 +242,7 @@ export default async function HomePage() {
 
       {/* ── Closing CTA ─────────────────────────────────────────────────── */}
       <section className="relative max-w-3xl mx-auto px-6 py-28 sm:py-32 text-center">
-        <h2 className="font-serif text-[2.25rem] sm:text-[3rem] leading-[1.06] tracking-tight">
+        <h2 className="text-display-lg sm:text-display-xl">
           Send the version that gets read.
         </h2>
         <p className="text-inkmuted mt-5 text-[1.0625rem] leading-relaxed max-w-md mx-auto">
@@ -251,7 +251,7 @@ export default async function HomePage() {
         </p>
         <Link
           href="/register"
-          className="inline-block mt-9 bg-text text-bg px-7 py-3.5 rounded-xl font-medium text-[0.9375rem] hover:bg-white transition-colors duration-200"
+          className="btn btn-primary btn-lg mt-9"
         >
           Get started — it&rsquo;s free
         </Link>
@@ -291,7 +291,7 @@ function ReviewPanel() {
           <span className="font-mono text-[0.8125rem] text-inkmuted truncate">
             backend-engineer-resume.pdf
           </span>
-          <span className="font-mono text-[0.6875rem] px-2 py-0.5 rounded-md bg-surface3 text-textMuted shrink-0 ml-3">
+          <span className="badge shrink-0 ml-3">
             v3
           </span>
         </div>
@@ -300,7 +300,7 @@ function ReviewPanel() {
         <div className="px-6 pt-7 pb-6 flex items-center gap-6">
           <ScoreRing score={87} />
           <div className="min-w-0">
-            <p className="overline">Overall score</p>
+            <p className="eyebrow">Overall score</p>
             <p className="text-signal font-medium text-[0.9375rem] mt-2">
               <span aria-hidden="true">&#9650;</span> 14 points since v1
             </p>
@@ -320,7 +320,7 @@ function ReviewPanel() {
               <div className="h-1 flex-1 bg-surface3 rounded-full overflow-hidden">
                 <div className="h-full rounded-full bg-textMuted" style={{ width: `${score}%` }} />
               </div>
-              <span className="font-mono text-[0.6875rem] text-textMuted w-6 text-right shrink-0">
+              <span className="font-mono num text-[0.6875rem] text-textMuted w-6 text-right shrink-0">
                 {score}
               </span>
             </div>
@@ -328,9 +328,9 @@ function ReviewPanel() {
         </div>
 
         {/* The change a reviewer asked for, and got */}
-        <div className="px-6 pb-6">
+        <div className="px-6 pb-6 lg:pb-8">
           <div className="seam mb-5" />
-          <p className="overline">Accepted suggestion</p>
+          <p className="eyebrow">Accepted suggestion</p>
           <div className="mt-3 font-mono text-[0.8125rem] leading-6 space-y-1">
             <p className="diff-del px-2 -mx-2 rounded-sm">
               &minus; Worked on the checkout page for the site.
@@ -342,9 +342,12 @@ function ReviewPanel() {
         </div>
       </div>
 
-      {/* Floating reviewer note. Overlaps the panel so the composition reads as
-          layered product UI rather than one flat rectangle. */}
-      <div className="panel shadow-float bg-surface2 p-4 max-w-[19rem] mt-4 lg:mt-0 lg:absolute lg:-bottom-9 lg:-left-8">
+      {/* Reviewer note. It tucks under the panel's bottom-left corner — pulled
+          up into the panel's own bottom padding and offset to the left — so the
+          composition still reads as layered product UI, without a floating card
+          sitting on top of the diff. Those two lines are the payoff of the whole
+          preview; covering half of them to win a depth effect is a bad trade. */}
+      <div className="panel shadow-float bg-surface2 p-4 max-w-[17rem] mt-4 lg:mt-0 lg:relative lg:z-10 lg:-mt-5 lg:-ml-10">
         <div className="flex items-center gap-2.5">
           <span
             className="w-7 h-7 rounded-full bg-signal-soft text-signal font-mono text-[0.6875rem] flex items-center justify-center shrink-0"
@@ -390,7 +393,7 @@ function ScoreRing({ score }: { score: number }) {
         />
       </svg>
       <span
-        className="absolute inset-0 flex items-center justify-center font-display text-2xl font-semibold"
+        className="absolute inset-0 flex items-center justify-center num text-2xl font-semibold tracking-[-0.02em]"
         aria-hidden="true"
       >
         {score}
@@ -404,7 +407,7 @@ function ScoreRing({ score }: { score: number }) {
 function Stat({ value, label }: { value: string; label: string }) {
   return (
     <div>
-      <p className="font-serif text-[2rem] leading-none">{value}</p>
+      <p className="num text-display-md">{value}</p>
       <p className="text-[0.8125rem] text-textMuted mt-3 leading-snug max-w-[11rem]">{label}</p>
     </div>
   );
@@ -414,7 +417,7 @@ function Step({ n, title, body }: { n: string; title: string; body: string }) {
   return (
     <div>
       <p className="font-mono text-[0.6875rem] text-signal tracking-[0.15em]">{n}</p>
-      <h3 className="font-display text-lg font-semibold mt-4">{title}</h3>
+      <h3 className="text-title-lg mt-4">{title}</h3>
       <p className="text-[0.9375rem] text-inkmuted leading-relaxed mt-3">{body}</p>
     </div>
   );
@@ -426,7 +429,7 @@ function Feature({ icon, title, body }: { icon: React.ReactNode; title: string; 
       <div className="w-10 h-10 rounded-lg bg-surface2 text-textMuted flex items-center justify-center group-hover:text-signal group-hover:bg-signal-soft transition-colors duration-200">
         {icon}
       </div>
-      <h3 className="font-display font-semibold mt-5">{title}</h3>
+      <h3 className="text-title mt-5">{title}</h3>
       <p className="text-[0.9375rem] text-inkmuted leading-relaxed mt-2.5">{body}</p>
     </div>
   );
@@ -447,7 +450,7 @@ function Criterion({
     <div className={`py-5 ${last ? "" : "shadow-[0_1px_0_0_rgba(255,255,255,0.06)]"}`}>
       <div className="flex items-baseline gap-3">
         <span className="font-mono text-[0.6875rem] text-textMuted">{n}</span>
-        <h3 className="font-display font-semibold text-[0.9375rem]">{name}</h3>
+        <h3 className="text-title">{name}</h3>
       </div>
       <p className="text-[0.875rem] text-inkmuted mt-1.5 ml-[2.15rem] leading-relaxed">{body}</p>
     </div>
@@ -458,7 +461,7 @@ function XPRow({ action, amount }: { action: string; amount: string }) {
   return (
     <div className="flex items-center justify-between text-[0.8125rem]">
       <span className="text-inkmuted">{action}</span>
-      <span className="font-mono text-signal">{amount}</span>
+      <span className="font-mono num text-signal">{amount}</span>
     </div>
   );
 }

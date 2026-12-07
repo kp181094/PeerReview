@@ -53,7 +53,7 @@ export default function NewResumeForm({
         <input name="targetRole" placeholder="Frontend Engineer, Google" className="input" />
       </label>
 
-      <div className="border-2 border-dashed border-line rounded-md p-6 text-center bg-paperdim">
+      <div className="rounded-xl p-8 text-center bg-surface/60 shadow-[inset_0_0_0_1px_rgba(255,255,255,0.08)]">
         <label className="cursor-pointer">
           <span className="block font-medium text-sm">
             {fileName ? fileName : "Click to upload your resume"}
@@ -109,7 +109,7 @@ export default function NewResumeForm({
 
       <button
         disabled={pending || parsing}
-        className="bg-accent-gradient text-bg px-5 py-3 rounded-full font-medium hover:opacity-90 transition-opacity disabled:opacity-50"
+        className="btn btn-primary"
       >
         {pending ? "Uploading…" : "Upload & run AI review"}
       </button>

@@ -4,7 +4,7 @@ export default function TermsPage() {
   return (
     <div className="max-w-2xl mx-auto px-5 py-16 prose-terms">
       <p className="commit-tag text-textFaint mb-2">Last updated: {new Date().toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric" })}</p>
-      <h1 className="font-display text-3xl font-semibold mb-6">Terms of Service</h1>
+      <h1 className="text-display-md mb-6">Terms of Service</h1>
 
       <div className="space-y-6 text-sm text-inkmuted leading-relaxed">
         <p>
@@ -67,7 +67,7 @@ export default function TermsPage() {
           Questions about these terms? Reach out through the contact details on our homepage.
         </Section>
 
-        <p className="text-xs text-textFaint border-t border-line pt-6 mt-8">
+        <p className="text-xs text-textFaint shadow-[inset_0_1px_0_0_rgba(255,255,255,0.06)] pt-6 mt-8">
           This document is a good-faith, plain-language starting point and isn't a substitute for
           advice from a qualified lawyer — review it with one before relying on it for a live,
           revenue-generating product.
@@ -80,7 +80,7 @@ export default function TermsPage() {
 function Section({ title, children }: { title: string; children: React.ReactNode }) {
   return (
     <section>
-      <h2 className="font-display text-base font-semibold text-text mb-1.5">{title}</h2>
+      <h2 className="text-title text-text mb-1.5">{title}</h2>
       <p>{children}</p>
     </section>
   );

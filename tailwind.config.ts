@@ -5,92 +5,127 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
-        // Base surfaces — true near-black, layered depth
-        bg: "#08080B",
-        surface: "#111114",
-        surface2: "#18181D",
-        surface3: "#212127",
-        border: "#26262E",
-        borderHover: "#34343E",
+        // ── Surfaces ────────────────────────────────────────────────────────
+        // A four-step ramp, each step a small lift in luminance. Depth comes
+        // from stacking these, not from drawing a box around everything.
+        bg: "#08090B",
+        surface: "#0E0F12",
+        surface2: "#15161A",
+        surface3: "#1C1D22",
+        border: "#212228",
+        borderHover: "#2E3038",
 
-        // Text
-        text: "#F3F3F6",
-        textMuted: "#96969F",
-        textFaint: "#5C5C66",
+        // ── Text ────────────────────────────────────────────────────────────
+        text: "#EDEDEF",
+        textMuted: "#8F9096",
+        textFaint: "#5E5F66",
 
-        // Accent — monochrome white → gray gradient identity (matches the
-        // black/white reference aesthetic). Semantic colors below (add/del/
-        // gold) stay in color since they carry real meaning (diff state,
-        // rating) rather than brand decoration.
+        // ── Accent ──────────────────────────────────────────────────────────
+        // Neutral: the interface is monochrome so the one saturated colour
+        // (signal, below) always means something.
         accent: {
-          DEFAULT: "#E4E4E9",
+          DEFAULT: "#EDEDEF",
           light: "#FFFFFF",
-          dark: "#8A8A93",
+          dark: "#8F9096",
         },
         accent2: {
-          DEFAULT: "#C4C4CC",
+          DEFAULT: "#C8C9CE",
           light: "#FFFFFF",
         },
 
-        // Semantic (diff / status) — tuned for dark backgrounds
-        add: "#34D399",
-        addbg: "rgba(52,211,153,0.12)",
+        // ── Semantic ────────────────────────────────────────────────────────
+        add: "#3DDC97",
+        addbg: "rgba(61,220,151,0.12)",
         del: "#FB7185",
         delbg: "rgba(251,113,133,0.12)",
-        gold: "#FBBF24",
+        gold: "#F5B944",
 
-        // Brand accent — green carries real meaning here: it is the colour of
-        // an improved line in a diff, an accepted suggestion, an offer. Using
-        // it as the accent makes the brand colour mean something instead of
-        // decorating. `add` above is the same hue, kept for diff rendering.
+        // Signal green: an improved diff line, an accepted suggestion, a score
+        // that went up. The brand colour earns its place by carrying meaning.
         signal: {
-          DEFAULT: "#34D399",
-          strong: "#10B981",
-          soft: "rgba(52,211,153,0.10)",
-          line: "rgba(52,211,153,0.22)",
+          DEFAULT: "#3DDC97",
+          strong: "#16C784",
+          soft: "rgba(61,220,151,0.10)",
+          line: "rgba(61,220,151,0.22)",
         },
 
-        // Legacy token names (used throughout existing pages) — aliased to
-        // the dark palette so every page inherits the new theme without a
-        // full find/replace of every className.
-        paper: "#08080B",
-        paperdim: "#111114",
-        ink: "#F3F3F6",
-        inkmuted: "#96969F",
-        line: "#26262E",
+        // ── Legacy aliases ──────────────────────────────────────────────────
+        // Older pages reference these names directly. Pointing them at the
+        // palette above means the whole app inherits the theme without a
+        // find/replace of every className.
+        paper: "#08090B",
+        paperdim: "#0E0F12",
+        ink: "#EDEDEF",
+        inkmuted: "#8F9096",
+        line: "#212228",
         brand: {
-          DEFAULT: "#E4E4E9",
+          DEFAULT: "#EDEDEF",
           light: "#FFFFFF",
-          dark: "#8A8A93",
+          dark: "#8F9096",
         },
       },
+
       fontFamily: {
-        // Editorial display face — marketing headlines only, never app chrome.
-        serif: ["var(--font-serif)", "Georgia", "serif"],
-        display: ["var(--font-display)", "sans-serif"],
-        body: ["var(--font-body)", "sans-serif"],
-        mono: ["var(--font-mono)", "monospace"],
+        // One family for everything the user reads, one for anything that is
+        // data. Two voices, no third.
+        display: ["var(--font-display)", "ui-sans-serif", "system-ui", "sans-serif"],
+        body: ["var(--font-body)", "ui-sans-serif", "system-ui", "sans-serif"],
+        mono: ["var(--font-mono)", "ui-monospace", "SFMono-Regular", "monospace"],
       },
+
+      // ── Type scale ────────────────────────────────────────────────────────
+      // Tracking and leading are baked into each step. Large type needs
+      // negative tracking to hold together; small type needs a little positive
+      // to stay legible. Encoding that here means no page can get it wrong.
+      fontSize: {
+        "display-2xl": ["4.5rem", { lineHeight: "1.0", letterSpacing: "-0.04em", fontWeight: "620" }],
+        "display-xl": ["3.5rem", { lineHeight: "1.04", letterSpacing: "-0.036em", fontWeight: "620" }],
+        "display-lg": ["2.75rem", { lineHeight: "1.08", letterSpacing: "-0.032em", fontWeight: "620" }],
+        "display-md": ["2.125rem", { lineHeight: "1.14", letterSpacing: "-0.028em", fontWeight: "620" }],
+        "display-sm": ["1.625rem", { lineHeight: "1.2", letterSpacing: "-0.022em", fontWeight: "620" }],
+        "title-lg": ["1.3125rem", { lineHeight: "1.3", letterSpacing: "-0.018em", fontWeight: "600" }],
+        "title": ["1.0625rem", { lineHeight: "1.4", letterSpacing: "-0.012em", fontWeight: "600" }],
+        "body-lg": ["1.0625rem", { lineHeight: "1.65", letterSpacing: "-0.005em" }],
+        "body": ["0.9375rem", { lineHeight: "1.6", letterSpacing: "-0.003em" }],
+        "body-sm": ["0.875rem", { lineHeight: "1.55", letterSpacing: "0" }],
+        "caption": ["0.8125rem", { lineHeight: "1.45", letterSpacing: "0.003em" }],
+        "micro": ["0.6875rem", { lineHeight: "1.4", letterSpacing: "0.01em" }],
+      },
+
       borderRadius: {
         sm: "6px",
-        DEFAULT: "10px",
-        md: "12px",
-        lg: "16px",
-        xl: "20px",
+        DEFAULT: "8px",
+        md: "10px",
+        lg: "12px",
+        xl: "16px",
+        "2xl": "20px",
       },
+
       backgroundImage: {
-        "accent-gradient": "linear-gradient(135deg, #FFFFFF 0%, #9A9AA3 100%)",
-        "accent-gradient-soft": "linear-gradient(135deg, rgba(255,255,255,0.12) 0%, rgba(255,255,255,0.03) 100%)",
-        "glow-radial": "radial-gradient(circle at top, rgba(255,255,255,0.14), transparent 60%)",
+        "accent-gradient": "linear-gradient(180deg, #FFFFFF 0%, #DCDCE1 100%)",
+        "accent-gradient-soft":
+          "linear-gradient(180deg, rgba(255,255,255,0.06) 0%, rgba(255,255,255,0.015) 100%)",
+        "glow-radial": "radial-gradient(circle at top, rgba(255,255,255,0.12), transparent 60%)",
       },
+
       boxShadow: {
-        glow: "0 0 40px -8px rgba(255,255,255,0.25)",
+        glow: "0 0 40px -8px rgba(255,255,255,0.22)",
         card: "0 1px 0 0 rgba(255,255,255,0.04) inset, 0 8px 24px -12px rgba(0,0,0,0.6)",
-        // Borderless elevation: separates surfaces with a hairline top highlight
-        // and depth instead of a 1px box, so sections read as planes not boxes.
+        // Borderless elevation: a hairline top highlight plus depth, so a
+        // surface reads as a plane catching light rather than a drawn box.
         raised: "0 1px 0 0 rgba(255,255,255,0.05) inset, 0 2px 8px -2px rgba(0,0,0,0.5)",
         lifted: "0 1px 0 0 rgba(255,255,255,0.06) inset, 0 18px 40px -18px rgba(0,0,0,0.85)",
         float: "0 1px 0 0 rgba(255,255,255,0.07) inset, 0 32px 70px -24px rgba(0,0,0,0.9)",
+      },
+
+      keyframes: {
+        "fade-up": {
+          from: { opacity: "0", transform: "translateY(6px)" },
+          to: { opacity: "1", transform: "translateY(0)" },
+        },
+      },
+      animation: {
+        "fade-up": "fade-up 0.4s cubic-bezier(0.22, 1, 0.36, 1) both",
       },
     },
   },

@@ -27,7 +27,7 @@ export default function CommentForm({
   }
 
   return (
-    <form action={formAction} className="mt-2 border border-line rounded p-3 bg-paperdim space-y-2">
+    <form action={formAction} className="mt-2 card p-3.5 space-y-2.5">
       <label className="block">
         <span className="block text-xs text-inkmuted mb-1">Quote the line you&apos;re commenting on</span>
         <input
@@ -54,7 +54,7 @@ export default function CommentForm({
       <div className="flex gap-2">
         <button
           disabled={pending}
-          className="bg-accent-gradient text-bg px-3 py-1.5 rounded-full text-xs font-medium hover:opacity-90 transition-opacity disabled:opacity-50"
+          className="btn btn-primary btn-sm"
         >
           {pending ? "Posting…" : "Comment (+8 XP)"}
         </button>

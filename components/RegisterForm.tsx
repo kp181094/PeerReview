@@ -33,7 +33,7 @@ export default function RegisterForm() {
     <>
       <form onSubmit={handleSubmit} className="space-y-4">
         <label className="block">
-          <span className="block text-sm text-inkmuted mb-1">Full name</span>
+          <span className="field-label">Full name</span>
           <input
             required
             value={form.name}
@@ -44,7 +44,7 @@ export default function RegisterForm() {
           />
         </label>
         <label className="block">
-          <span className="block text-sm text-inkmuted mb-1">Username</span>
+          <span className="field-label">Username</span>
           <input
             required
             value={form.username}
@@ -55,7 +55,7 @@ export default function RegisterForm() {
           />
         </label>
         <label className="block">
-          <span className="block text-sm text-inkmuted mb-1">Email</span>
+          <span className="field-label">Email</span>
           <input
             required
             type="email"
@@ -67,7 +67,7 @@ export default function RegisterForm() {
           />
         </label>
         <label className="block">
-          <span className="block text-sm text-inkmuted mb-1">Password</span>
+          <span className="field-label">Password</span>
           <input
             required
             type="password"
@@ -80,19 +80,26 @@ export default function RegisterForm() {
           />
         </label>
 
-        {error && <p className="text-del text-sm">{error}</p>}
+        {error && (
+          <p
+            role="alert"
+            className="text-body-sm text-del bg-delbg rounded-lg px-3.5 py-2.5"
+          >
+            {error}
+          </p>
+        )}
 
         <button
           disabled={loading}
-          className="w-full bg-accent-gradient text-bg rounded-full py-2.5 font-medium hover:opacity-90 transition-opacity disabled:opacity-50"
+          className="btn btn-primary btn-block"
         >
           {loading ? "Creating account…" : "Create account"}
         </button>
       </form>
 
-      <p className="text-sm text-inkmuted mt-6">
+      <p className="text-body-sm text-textMuted mt-7 text-center">
         Already have an account?{" "}
-        <Link href="/login" className="text-accent-light font-medium hover:underline">
+        <Link href="/login" className="text-text font-medium hover:underline underline-offset-2">
           Log in
         </Link>
       </p>

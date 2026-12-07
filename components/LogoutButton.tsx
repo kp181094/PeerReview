@@ -19,34 +19,34 @@ export default function LogoutButton({ className }: { className?: string }) {
     <>
       <button
         onClick={() => setConfirming(true)}
-        className={className ?? "text-sm text-inkmuted hover:text-del transition-colors"}
+        className={className ?? "btn btn-ghost btn-sm hover:text-del"}
       >
         Log out
       </button>
 
       {confirming && (
         <div
-          className="fixed inset-0 z-50 bg-bg/80 backdrop-blur-sm flex items-center justify-center px-5"
+          className="fixed inset-0 z-50 bg-bg/70 backdrop-blur-md flex items-center justify-center px-5 animate-fade-up"
           onClick={() => !loading && setConfirming(false)}
         >
           <div
-            className="bg-surface border border-line rounded-lg p-6 max-w-sm w-full shadow-card"
+            className="panel shadow-float bg-surface2 p-6 max-w-sm w-full"
             onClick={(e) => e.stopPropagation()}
           >
-            <h2 className="font-display text-lg font-semibold mb-1">Log out?</h2>
-            <p className="text-sm text-inkmuted mb-5">You'll need to log back in to access your dashboard.</p>
+            <h2 className="text-title-lg mb-1.5">Log out?</h2>
+            <p className="text-body-sm text-textMuted mb-6">You'll need to log back in to access your dashboard.</p>
             <div className="flex gap-3">
               <button
                 onClick={() => setConfirming(false)}
                 disabled={loading}
-                className="flex-1 text-sm px-4 py-2.5 rounded-full border border-line hover:border-borderHover transition-colors disabled:opacity-50"
+                className="btn btn-secondary flex-1"
               >
                 Cancel
               </button>
               <button
                 onClick={logout}
                 disabled={loading}
-                className="flex-1 text-sm px-4 py-2.5 rounded-full bg-del text-bg font-medium hover:opacity-90 transition-opacity disabled:opacity-50"
+                className="btn btn-danger flex-1"
               >
                 {loading ? "Logging out…" : "Log out"}
               </button>

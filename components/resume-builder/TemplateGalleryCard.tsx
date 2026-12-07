@@ -23,32 +23,30 @@ export default function TemplateGalleryCard({
   locked: boolean;
 }) {
   return (
-    <div className="border border-line rounded-lg bg-surface overflow-hidden flex flex-col">
-      <div className="h-72 bg-surface2 border-b border-line relative">
+    <div className="panel overflow-hidden flex flex-col group">
+      <div className="h-72 bg-surface2 shadow-[inset_0_-1px_0_0_rgba(255,255,255,0.06)] relative">
         <LivePreview templateId={templateId} data={SAMPLE_RESUME_DATA} />
         {locked && (
           <div className="absolute inset-0 bg-bg/70 backdrop-blur-sm flex items-center justify-center">
-            <span className="commit-tag text-xs px-3 py-1.5 rounded-full bg-gold/10 text-gold border border-gold/30">
-              Upgrade to unlock
-            </span>
+            <span className="badge badge-gold h-7 px-3">Upgrade to unlock</span>
           </div>
         )}
       </div>
-      <div className="p-4 flex-1 flex flex-col">
-        <h3 className="font-display font-semibold">{name}</h3>
-        <p className="text-xs text-inkmuted mt-1">{description}</p>
-        <p className="text-xs text-textFaint mt-1 mb-4">Best for: {bestFor}</p>
+      <div className="p-5 flex-1 flex flex-col">
+        <h3 className="text-title">{name}</h3>
+        <p className="text-body-sm text-textMuted mt-1.5">{description}</p>
+        <p className="text-caption text-textFaint mt-2 mb-5">Best for: {bestFor}</p>
         {locked ? (
           <Link
             href="/pricing"
-            className="mt-auto text-center text-sm px-4 py-2 rounded-full border border-gold/30 text-gold hover:bg-gold/10 transition-colors"
+            className="btn btn-secondary btn-sm mt-auto text-gold"
           >
             View plans
           </Link>
         ) : (
           <Link
             href={`/resumes/build?template=${templateId}&sample=1`}
-            className="mt-auto text-center bg-accent-gradient text-bg text-sm px-4 py-2 rounded-full font-medium hover:opacity-90 transition-opacity"
+            className="btn btn-secondary btn-sm mt-auto"
           >
             Use this template
           </Link>

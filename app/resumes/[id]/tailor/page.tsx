@@ -17,7 +17,7 @@ export default async function TailorPage({ params }: { params: Promise<{ id: str
       <div className="mb-4">
         <BackButton fallbackHref={`/resumes/${resume.id}`} label="Back to resume" />
       </div>
-      <h1 className="font-display text-3xl font-semibold mb-1">Tailor for a job</h1>
+      <h1 className="text-display-md mb-1">Tailor for a job</h1>
       <p className="text-inkmuted text-sm mb-8 max-w-xl">
         Paste the job description below, or upload it as a file. This checks it against{" "}
         <strong>{resume.title}</strong> and shows what&apos;s missing and where it probably

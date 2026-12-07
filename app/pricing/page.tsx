@@ -10,78 +10,101 @@ export default async function PricingPage() {
   const currentTier = user ? getEffectivePlanTier(user) : "FREE";
 
   return (
-    <div className="max-w-4xl mx-auto px-5 py-16">
-      <h1 className="font-display text-3xl sm:text-4xl font-semibold text-center mb-2">Pay once. Keep it.</h1>
-      <p className="text-inkmuted text-center mb-12 max-w-lg mx-auto">
-        No monthly charge, no renewal date to remember. Free covers the basics if you just want
-        to try it out. Ninety-nine rupees unlocks everything, forever.
-      </p>
+    <div className="max-w-4xl mx-auto px-5 py-16 sm:py-20">
+      <div className="text-center max-w-xl mx-auto">
+        <p className="eyebrow">Pricing</p>
+        <h1 className="text-display-md sm:text-display-lg mt-3">Pay once. Keep it.</h1>
+        <p className="text-body-lg text-textMuted mt-5">
+          No monthly charge, no renewal date to remember. Free covers the basics if you just want
+          to try it out. Ninety-nine rupees unlocks everything, forever.
+        </p>
+      </div>
 
-      <div className="grid sm:grid-cols-2 gap-6 max-w-2xl mx-auto">
+      <div className="grid sm:grid-cols-2 gap-5 max-w-2xl mx-auto mt-14">
         {Object.values(PLANS).map((plan) => {
           const isCurrent = currentTier === plan.tier;
+          const isPaid = plan.tier === "LIFETIME";
+
           return (
             <div
               key={plan.tier}
-              className={`border rounded-lg p-6 flex flex-col ${
-                plan.tier === "LIFETIME" ? "border-accent2/40 bg-accent-gradient-soft" : "border-line bg-paperdim"
+              /* The paid plan is raised and lit from the top edge rather than
+                 outlined in a brand colour. Elevation is a quieter way to say
+                 "this is the one" and it survives on any background. */
+              className={`relative panel p-6 flex flex-col ${
+                isPaid ? "bg-surface2 shadow-lifted" : ""
               }`}
             >
-              <h2 className="font-display text-xl font-semibold">{plan.name}</h2>
-              <p className="text-sm text-inkmuted mt-1 mb-4">{plan.description}</p>
+              {isPaid && (
+                <span className="badge badge-signal absolute -top-2.5 left-6">Recommended</span>
+              )}
 
-              <div className="mb-6">
-                <span className="font-display text-3xl font-semibold">
+              <h2 className="text-title-lg">{plan.name}</h2>
+              <p className="text-body-sm text-textMuted mt-1.5">{plan.description}</p>
+
+              <div className="mt-6 flex items-baseline gap-1.5">
+                <span className="num text-display-md">
                   {plan.priceRupees === 0 ? "Free" : `₹${plan.priceRupees}`}
                 </span>
-                {plan.priceRupees > 0 && <span className="text-inkmuted text-sm"> one time</span>}
+                {plan.priceRupees > 0 && (
+                  <span className="text-body-sm text-textMuted">one time</span>
+                )}
               </div>
 
-              <ul className="space-y-2 text-sm text-inkmuted mb-8 flex-1">
+              <div className="seam my-6" />
+
+              <ul className="space-y-3 text-body-sm text-textMuted flex-1">
                 {plan.features.map((f) => (
-                  <li key={f} className="flex gap-2">
-                    <span className="text-add">✓</span>
+                  <li key={f} className="flex gap-2.5">
+                    <svg
+                      className="w-4 h-4 mt-0.5 shrink-0 text-signal"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth="2.25"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      aria-hidden="true"
+                    >
+                      <polyline points="20 6 9 17 4 12" />
+                    </svg>
                     <span>{f}</span>
                   </li>
                 ))}
               </ul>
 
-              {isCurrent ? (
-                <span className="text-center text-sm py-2.5 rounded-full border border-line text-inkmuted">
-                  {plan.tier === "LIFETIME" ? "You have this" : "Current plan"}
-                </span>
-              ) : plan.tier === "FREE" ? (
-                user ? null : (
-                  <Link
-                    href="/register"
-                    className="text-center bg-accent-gradient text-bg px-4 py-2.5 rounded-full font-medium text-sm hover:opacity-90 transition-opacity"
-                  >
-                    Get started free
+              <div className="mt-8">
+                {isCurrent ? (
+                  <span className="btn btn-secondary btn-block cursor-default text-textMuted">
+                    {isPaid ? "You have this" : "Current plan"}
+                  </span>
+                ) : plan.tier === "FREE" ? (
+                  user ? null : (
+                    <Link href="/register" className="btn btn-secondary btn-block">
+                      Get started free
+                    </Link>
+                  )
+                ) : user ? (
+                  <CheckoutButton
+                    tier="LIFETIME"
+                    label="Get lifetime access"
+                    userName={user.name}
+                    userEmail={user.email}
+                  />
+                ) : (
+                  <Link href="/login?from=/pricing" className="btn btn-primary btn-block">
+                    Log in to upgrade
                   </Link>
-                )
-              ) : user ? (
-                <CheckoutButton
-                  tier="LIFETIME"
-                  label="Get lifetime access"
-                  userName={user.name}
-                  userEmail={user.email}
-                />
-              ) : (
-                <Link
-                  href={`/login?from=/pricing`}
-                  className="text-center bg-accent-gradient text-bg px-4 py-2.5 rounded-full font-medium text-sm hover:opacity-90 transition-opacity"
-                >
-                  Log in to upgrade
-                </Link>
-              )}
+                )}
+              </div>
             </div>
           );
         })}
       </div>
 
-      <p className="text-xs text-textFaint text-center mt-10">
-        Payments go through Razorpay. We never see or store your card details, and there's
-        nothing recurring to cancel later.
+      <p className="text-caption text-textFaint text-center mt-12 max-w-md mx-auto leading-relaxed">
+        Payments go through Razorpay. We never see or store your card details, and there is nothing
+        recurring to cancel later.
       </p>
     </div>
   );

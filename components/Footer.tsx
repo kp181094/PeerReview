@@ -52,7 +52,7 @@ export default function Footer() {
           </div>
 
           <div>
-            <h3 className="overline mb-4">Product</h3>
+            <h3 className="eyebrow mb-4">Product</h3>
             <ul className="space-y-2 text-sm text-inkmuted">
               <li><Link href="/showcase" className="hover:text-ink transition-colors">Showcase</Link></li>
               <li><Link href="/leaderboard" className="hover:text-ink transition-colors">Leaderboard</Link></li>
@@ -62,7 +62,7 @@ export default function Footer() {
           </div>
 
           <div>
-            <h3 className="overline mb-4">Get started</h3>
+            <h3 className="eyebrow mb-4">Get started</h3>
             <ul className="space-y-2 text-sm text-inkmuted">
               <li><Link href="/register" className="hover:text-ink transition-colors">Create an account</Link></li>
               <li><Link href="/login" className="hover:text-ink transition-colors">Log in</Link></li>
@@ -70,7 +70,7 @@ export default function Footer() {
           </div>
 
           <div>
-            <h3 className="overline mb-4">Legal</h3>
+            <h3 className="eyebrow mb-4">Legal</h3>
             <ul className="space-y-2 text-sm text-inkmuted">
               <li><Link href="/terms" className="hover:text-ink transition-colors">Terms of Service</Link></li>
               <li><Link href="/privacy" className="hover:text-ink transition-colors">Privacy Policy</Link></li>

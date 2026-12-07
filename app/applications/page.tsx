@@ -33,9 +33,10 @@ export default async function ApplicationsPage() {
     .map((r) => ({ id: r.versions[0].id, label: `${r.title} (v${r.versions[0].versionNumber})` }));
 
   return (
-    <div className="max-w-7xl mx-auto px-5 py-10">
-      <h1 className="font-display text-3xl font-semibold mb-1">Application tracker</h1>
-      <p className="text-inkmuted text-sm mb-8 max-w-2xl">
+    <div className="max-w-7xl mx-auto px-5 py-12">
+      <p className="eyebrow">Job search</p>
+      <h1 className="text-display-md mt-2.5">Application tracker</h1>
+      <p className="text-body text-textMuted mt-3 mb-9 max-w-2xl">
         Log every role you apply to, see how well your resume matches the job description before you
         apply, and track where each one stands.
       </p>
@@ -47,11 +48,11 @@ export default async function ApplicationsPage() {
           const items = applications.filter((a) => a.status === col.status);
           return (
             <div key={col.status} className="min-w-0">
-              <div className="flex items-center justify-between mb-3">
-                <h2 className="font-display text-sm font-semibold text-inkmuted uppercase tracking-wide">
+              <div className="flex items-center justify-between mb-3 px-0.5">
+                <h2 className="eyebrow">
                   {col.label}
                 </h2>
-                <span className="commit-tag text-xs text-textFaint">{items.length}</span>
+                <span className="font-mono num text-micro text-textFaint">{items.length}</span>
               </div>
               <div className="space-y-3">
                 {items.map((app) => (
@@ -75,7 +76,7 @@ export default async function ApplicationsPage() {
                   />
                 ))}
                 {items.length === 0 && (
-                  <p className="text-xs text-textFaint border border-dashed border-line rounded-md p-4 text-center">
+                  <p className="text-caption text-textFaint rounded-xl bg-surface/50 p-4 text-center">
                     Nothing here yet
                   </p>
                 )}

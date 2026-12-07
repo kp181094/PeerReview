@@ -80,7 +80,7 @@ export default function BuilderApp({
 
           <BuilderForm data={data} onChange={setData} />
 
-          <div className="flex items-center gap-6 text-sm border-t border-line pt-4">
+          <div className="flex items-center gap-6 text-sm shadow-[inset_0_1px_0_0_rgba(255,255,255,0.06)] pt-4">
             <label className="flex items-center gap-2">
               <input type="checkbox" name="isPublic" defaultChecked />
               Make public (eligible for showcase & community review)
@@ -106,14 +106,14 @@ export default function BuilderApp({
 
           <button
             disabled={pending}
-            className="bg-accent-gradient text-bg px-5 py-3 rounded-full font-medium hover:opacity-90 transition-opacity disabled:opacity-50 sticky bottom-0"
+            className="btn btn-primary"
           >
             {pending ? "Saving…" : resumeId ? "Save changes" : "Save & generate PDF"}
           </button>
         </form>
       </div>
 
-      <div className="border border-line rounded-md bg-surface2 overflow-hidden hidden lg:block">
+      <div className="panel overflow-hidden hidden lg:block">
         <LivePreview templateId={templateId} data={debouncedData} />
       </div>
     </div>

@@ -30,7 +30,7 @@ export default async function ProfilePage({ params }: { params: Promise<{ userna
         <BackButton fallbackHref="/dashboard" />
       </div>
       <p className="commit-tag text-inkmuted">@{user.username}</p>
-      <h1 className="font-display text-3xl font-semibold">{user.name}</h1>
+      <h1 className="text-display-md">{user.name}</h1>
       {user.bio && <p className="text-inkmuted mt-2">{user.bio}</p>}
 
       <div className="mt-6 max-w-md">
@@ -43,7 +43,7 @@ export default async function ProfilePage({ params }: { params: Promise<{ userna
             <span
               key={b.id}
               title={b.badge.description}
-              className="commit-tag text-xs px-2.5 py-1 rounded-full bg-gold/10 text-gold border border-gold/30"
+              className="badge badge-gold h-7 px-2.5"
             >
               {b.badge.name}
             </span>
@@ -52,24 +52,24 @@ export default async function ProfilePage({ params }: { params: Promise<{ userna
       )}
 
       <div className="grid grid-cols-3 gap-4 mt-8 max-w-md">
-        <div className="text-center border border-line rounded-md p-4 bg-paperdim">
-          <p className="font-display text-2xl font-semibold text-brand">{user.reviews.length}</p>
+        <div className="text-center panel p-4">
+          <p className="text-display-sm text-brand">{user.reviews.length}</p>
           <p className="text-xs text-inkmuted mt-1">Reviews given</p>
         </div>
-        <div className="text-center border border-line rounded-md p-4 bg-paperdim">
-          <p className="font-display text-2xl font-semibold text-brand">{user._count.resumes}</p>
+        <div className="text-center panel p-4">
+          <p className="text-display-sm text-brand">{user._count.resumes}</p>
           <p className="text-xs text-inkmuted mt-1">Public resumes</p>
         </div>
-        <div className="text-center border border-line rounded-md p-4 bg-paperdim">
-          <p className="font-display text-2xl font-semibold text-brand">{levelForXP(user.xp).name}</p>
+        <div className="text-center panel p-4">
+          <p className="text-display-sm text-brand">{levelForXP(user.xp).name}</p>
           <p className="text-xs text-inkmuted mt-1">Level</p>
         </div>
       </div>
 
-      <h2 className="font-display text-xl font-semibold mt-10 mb-3">Recent reviews</h2>
+      <h2 className="text-title-lg mt-10 mb-3">Recent reviews</h2>
       <div className="space-y-3">
         {user.reviews.map((r) => (
-          <div key={r.id} className="border border-line rounded-md p-4 bg-paperdim">
+          <div key={r.id} className="panel p-4">
             <div className="flex items-center justify-between">
               <p className="text-sm font-medium">{r.version.resume.title}</p>
               <StarDisplay value={r.overall} />

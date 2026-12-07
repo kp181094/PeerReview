@@ -21,12 +21,16 @@ export const LEVELS = [
   { name: "Career Coach", minXP: 2000 },
 ] as const;
 
+/** One entry in the `LEVELS` ladder, widened from the `as const` literal type
+ *  so a single variable can hold any of the four. */
+type Level = (typeof LEVELS)[number];
+
 export function levelForXP(xp: number) {
-  let current = LEVELS[0];
+  let current: Level = LEVELS[0];
   for (const lvl of LEVELS) {
     if (xp >= lvl.minXP) current = lvl;
   }
-  const idx = LEVELS.indexOf(current);
+  const idx = LEVELS.indexOf(current as (typeof LEVELS)[0]);
   const next = LEVELS[idx + 1];
   return {
     name: current.name,

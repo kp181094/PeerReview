@@ -46,7 +46,7 @@ export default function NewVersionForm({
 
       <button
         disabled={pending}
-        className="bg-accent-gradient text-bg px-3 py-1.5 rounded-full text-sm font-medium hover:opacity-90 transition-opacity disabled:opacity-50"
+        className="btn btn-primary btn-sm"
       >
         {pending ? "Committing…" : `Commit v${nextVersionNumber} (+10 XP)`}
       </button>

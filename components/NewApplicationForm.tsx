@@ -68,7 +68,7 @@ export default function NewApplicationForm({
     return (
       <button
         onClick={() => setOpen(true)}
-        className="bg-accent-gradient text-bg px-5 py-2.5 rounded-full font-medium text-sm hover:opacity-90 transition-opacity shadow-glow"
+        className="btn btn-primary btn-sm"
       >
         + Log a new application
       </button>
@@ -76,7 +76,7 @@ export default function NewApplicationForm({
   }
 
   return (
-    <form action={formAction} className="border border-line rounded-md bg-paperdim p-5 space-y-4 max-w-2xl">
+    <form action={formAction} className="panel p-5 space-y-4 max-w-2xl">
       <div className="grid sm:grid-cols-2 gap-4">
         <label className="block">
           <span className="block text-sm text-inkmuted mb-1">Company</span>
@@ -135,7 +135,7 @@ export default function NewApplicationForm({
             type="button"
             onClick={checkMatch}
             disabled={checking}
-            className="text-sm px-3 py-1.5 rounded-full border border-line hover:border-borderHover transition-colors disabled:opacity-50"
+            className="btn btn-secondary btn-sm transition-colors disabled:opacity-50"
           >
             {checking ? "Checking…" : "Check match score"}
           </button>
@@ -143,9 +143,9 @@ export default function NewApplicationForm({
           {matchError && <p className="text-del text-xs mt-2">{matchError}</p>}
 
           {match && (
-            <div className="mt-3 border border-line rounded-md p-4 bg-surface2">
+            <div className="mt-3 panel p-4 bg-surface2">
               <div className="flex items-center gap-3">
-                <span className="font-display text-2xl font-semibold text-gradient">{match.score}%</span>
+                <span className="num text-display-sm">{match.score}%</span>
                 <span className="text-xs text-inkmuted">keyword match against this job description</span>
               </div>
               {match.missingKeywords.length > 0 && (
@@ -153,7 +153,7 @@ export default function NewApplicationForm({
                   <p className="text-xs text-inkmuted mb-1.5">Consider adding these terms if genuinely relevant:</p>
                   <div className="flex flex-wrap gap-1.5">
                     {match.missingKeywords.slice(0, 12).map((k) => (
-                      <span key={k} className="commit-tag text-xs px-2 py-0.5 rounded-full diff-del">
+                      <span key={k} className="badge badge-danger">
                         {k}
                       </span>
                     ))}
@@ -172,7 +172,7 @@ export default function NewApplicationForm({
       <div className="flex gap-2">
         <button
           disabled={pending}
-          className="bg-accent-gradient text-bg px-4 py-2 rounded-full text-sm font-medium hover:opacity-90 transition-opacity disabled:opacity-50"
+          className="btn btn-primary btn-sm"
         >
           {pending ? "Saving…" : "Save application (+5 XP)"}
         </button>

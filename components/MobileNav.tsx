@@ -56,7 +56,7 @@ export default function MobileNav({ user }: { user: NavUser | null }) {
   const links = user ? loggedInLinks : loggedOutLinks;
 
   return (
-    <div className="md:hidden">
+    <div className="lg:hidden">
       <button
         onClick={() => setOpen((v) => !v)}
         aria-label={open ? "Close menu" : "Open menu"}
@@ -73,15 +73,15 @@ export default function MobileNav({ user }: { user: NavUser | null }) {
           descendants — a panel left inside it would be positioned against the
           64px-tall header instead of the viewport and collapse to nothing. */}
       {mounted && open && createPortal(
-        <div className="fixed inset-0 top-16 z-40 bg-bg overflow-y-auto md:hidden">
+        <div className="fixed inset-0 top-14 z-40 bg-bg overflow-y-auto lg:hidden animate-fade-up">
           <nav className="max-w-7xl mx-auto px-5 py-6 flex flex-col">
             {user && (
               <Link
                 href={`/profile/${user.username}`}
-                className="flex items-center justify-between py-3 border-b border-line"
+                className="flex items-center justify-between py-3.5 mb-2"
               >
-                <span className="font-medium">@{user.username}</span>
-                <span className="text-xs px-2 py-1 rounded-full bg-accent/15 text-accent-light">
+                <span className="text-title">@{user.username}</span>
+                <span className="badge">
                   {levelForXP(user.xp).name}
                 </span>
               </Link>
@@ -91,7 +91,7 @@ export default function MobileNav({ user }: { user: NavUser | null }) {
               <Link
                 key={link.href}
                 href={link.href}
-                className="py-4 border-b border-line text-lg font-medium hover:text-accent-light transition-colors"
+                className="px-3 py-3 rounded-lg text-title-lg text-textMuted hover:text-text hover:bg-surface2 transition-colors"
               >
                 {link.label}
               </Link>
@@ -102,22 +102,22 @@ export default function MobileNav({ user }: { user: NavUser | null }) {
                 {user.planTier === "FREE" && (
                   <Link
                     href="/pricing"
-                    className="text-center bg-accent-gradient text-bg px-5 py-3 rounded-full font-medium"
+                    className="btn btn-primary btn-lg btn-block"
                   >
                     Upgrade
                   </Link>
                 )}
-                <LogoutButton className="text-center text-inkmuted py-2 text-sm" />
+                <LogoutButton className="btn btn-secondary btn-lg btn-block" />
               </div>
             ) : (
               <div className="mt-6 flex flex-col gap-3">
                 <Link
                   href="/register"
-                  className="text-center bg-accent-gradient text-bg px-5 py-3 rounded-full font-medium"
+                  className="btn btn-primary btn-lg btn-block"
                 >
                   Get started
                 </Link>
-                <Link href="/login" className="text-center text-inkmuted py-2 text-sm">
+                <Link href="/login" className="btn btn-secondary btn-lg btn-block">
                   Log in
                 </Link>
               </div>

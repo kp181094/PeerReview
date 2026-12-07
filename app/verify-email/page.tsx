@@ -62,11 +62,11 @@ function Result({
 }) {
   return (
     <div className="max-w-md mx-auto px-5 py-24 text-center">
-      <h1 className={`font-display text-2xl font-semibold mb-2 ${success ? "text-add" : ""}`}>{title}</h1>
+      <h1 className={`text-display-sm mb-2 ${success ? "text-add" : ""}`}>{title}</h1>
       <p className="text-sm text-inkmuted mb-8">{body}</p>
       <Link
         href={cta?.href ?? "/"}
-        className="inline-block bg-accent-gradient text-bg px-5 py-2.5 rounded-full font-medium text-sm hover:opacity-90 transition-opacity"
+        className="btn btn-primary btn-sm"
       >
         {cta?.label ?? "Go home"}
       </Link>

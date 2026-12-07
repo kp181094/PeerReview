@@ -35,7 +35,7 @@ export default async function ComparePage({
       <div className="mb-4">
         <BackButton fallbackHref={`/resumes/${resume.id}`} label="Back to resume" />
       </div>
-      <h1 className="font-display text-2xl font-semibold mb-1">{resume.title} — version diff</h1>
+      <h1 className="text-display-sm mb-1">{resume.title} — version diff</h1>
 
       <div className="flex items-center gap-3 mt-4 mb-6">
         <VersionSelect resume={resume} field="from" selected={fromVersion.id} />
@@ -43,7 +43,7 @@ export default async function ComparePage({
         <VersionSelect resume={resume} field="to" selected={toVersion.id} />
       </div>
 
-      <div className="border border-line rounded-md bg-paperdim p-5 font-mono text-sm leading-7 whitespace-pre-wrap">
+      <div className="panel p-5 font-mono text-sm leading-7 whitespace-pre-wrap">
         {diff.map((op, i) =>
           op.type === "equal" ? (
             <span key={i}>{op.text}</span>

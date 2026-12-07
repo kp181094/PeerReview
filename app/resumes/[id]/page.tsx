@@ -11,7 +11,7 @@ import AIRewriteWidget from "@/components/AIRewriteWidget";
 import InterviewPrepWidget from "@/components/InterviewPrepWidget";
 import NewVersionForm from "@/components/NewVersionForm";
 import BackButton from "@/components/BackButton";
-import { submitReview, submitComment, addVersion, markReviewHelpful } from "./actions";
+import { submitReview, submitComment, addVersion, markReviewHelpfulAction } from "./actions";
 import { isPdf, isDocx, docxToSafeHtml } from "@/lib/parse-resume";
 
 const REVIEWS_DISPLAY_LIMIT = 50;
@@ -19,7 +19,7 @@ const COMMENTS_DISPLAY_LIMIT = 100;
 
 function SectionHeading({ children, className = "" }: { children: ReactNode; className?: string }) {
   return (
-    <h3 className={`font-display font-semibold flex items-center gap-2 ${className}`}>
+    <h3 className={`text-title flex items-center gap-2 ${className}`}>
       <span className="w-1 h-4 bg-accent rounded-full shrink-0" aria-hidden="true" />
       {children}
     </h3>
@@ -105,16 +105,16 @@ export default async function ResumeDetailPage({ params }: { params: Promise<{ i
       <div className="mb-4">
         <BackButton fallbackHref="/dashboard" />
       </div>
-      <div className="border border-line rounded-lg bg-paperdim shadow-card p-6">
+      <div className="panel shadow-card p-6">
         <div className="flex items-start justify-between gap-4 flex-wrap">
           <div className="min-w-0">
             <p className="commit-tag text-inkmuted mb-1.5 flex items-center gap-2">
-              <span className="w-6 h-6 rounded-full bg-surface3 flex items-center justify-center text-[10px] font-display font-semibold text-textMuted shrink-0">
+              <span className="w-6 h-6 rounded-full bg-surface3 flex items-center justify-center text-[10px] text-title text-textMuted shrink-0">
                 {(resume.isAnonymous ? "?" : resume.owner.username).charAt(0).toUpperCase()}
               </span>
               {resume.isAnonymous ? "anonymous" : `@${resume.owner.username}`} · v{latest.versionNumber}
             </p>
-            <h1 className="font-display text-3xl font-semibold">{resume.title}</h1>
+            <h1 className="text-display-md">{resume.title}</h1>
             {resume.targetRole && <p className="text-inkmuted mt-1">Targeting: {resume.targetRole}</p>}
             <div className="flex flex-wrap items-center gap-x-3 gap-y-1 mt-2.5">
               {latest.fileName && (
@@ -141,7 +141,7 @@ export default async function ResumeDetailPage({ params }: { params: Promise<{ i
             {versionCount > 1 && (
               <Link
                 href={`/resumes/${resume.id}/compare`}
-                className="text-sm px-3 py-1.5 rounded-md border border-line hover:border-borderHover hover:bg-surface2 transition-colors"
+                className="text-sm px-3 py-1.5 panel hover:bg-surface2 hover:bg-surface2 transition-colors"
               >
                 Compare versions
               </Link>
@@ -151,7 +151,7 @@ export default async function ResumeDetailPage({ params }: { params: Promise<{ i
 
         {/* Scores */}
         {latest.score && (
-          <div className="mt-6 pt-6 border-t border-line/60 grid grid-cols-4 sm:grid-cols-8 gap-3">
+          <div className="mt-6 pt-6 shadow-[inset_0_1px_0_0_rgba(255,255,255,0.06)]/60 grid grid-cols-4 sm:grid-cols-8 gap-3">
             <ScoreBadge label="Overall" score={latest.score.overall} />
             <ScoreBadge label="ATS" score={latest.score.ats} />
             <ScoreBadge label="Grammar" score={latest.score.grammar} />
@@ -166,7 +166,7 @@ export default async function ResumeDetailPage({ params }: { params: Promise<{ i
 
       {/* AI Suggestions */}
       {suggestions.length > 0 && (
-        <section className="mt-6 border border-line rounded-lg p-5 bg-paperdim shadow-card">
+        <section className="mt-6 panel p-5 shadow-card">
           <SectionHeading className="mb-2">AI feedback</SectionHeading>
           <ul className="space-y-1.5 text-sm text-inkmuted">
             {suggestions.map((s, i) => (
@@ -193,9 +193,9 @@ export default async function ResumeDetailPage({ params }: { params: Promise<{ i
           <SectionHeading className="mb-3">Resume</SectionHeading>
 
           {showsAsPdf && (
-            <div className="border border-line rounded-lg bg-paperdim overflow-hidden shadow-card">
+            <div className="panel overflow-hidden shadow-card">
               <embed src={fileUrl} type="application/pdf" className="w-full" style={{ height: "80vh" }} />
-              <div className="px-4 py-2 border-t border-line bg-paperdim/60 text-xs">
+              <div className="px-4 py-2 shadow-[inset_0_1px_0_0_rgba(255,255,255,0.06)] bg-surface/60 text-xs">
                 <a href={fileUrl} target="_blank" rel="noopener noreferrer" className="text-brand hover:underline">
                   Open in a new tab ↗
                 </a>{" "}
@@ -205,13 +205,13 @@ export default async function ResumeDetailPage({ params }: { params: Promise<{ i
           )}
 
           {showsAsDocx && docxHtml && (
-            <div className="border border-line rounded-lg bg-[#F5F5F2] shadow-lg p-8 sm:p-10 prose-resume">
+            <div className="panel bg-[#F5F5F2] shadow-lg p-8 sm:p-10 prose-resume">
               <div dangerouslySetInnerHTML={{ __html: docxHtml }} />
             </div>
           )}
 
           {!showsAsPdf && !showsAsDocx && (
-            <pre className="whitespace-pre-wrap font-mono text-sm bg-paperdim border border-line rounded-lg p-5 leading-relaxed">
+            <pre className="whitespace-pre-wrap font-mono text-sm panel p-5 leading-relaxed">
               {latest.content}
             </pre>
           )}
@@ -221,7 +221,7 @@ export default async function ResumeDetailPage({ params }: { params: Promise<{ i
               <summary className="cursor-pointer text-inkmuted hover:text-ink commit-tag text-xs">
                 View extracted plain text (for quoting in comments below)
               </summary>
-              <pre className="whitespace-pre-wrap font-mono text-xs bg-paperdim border border-line rounded-md p-4 mt-2 leading-relaxed">
+              <pre className="whitespace-pre-wrap font-mono text-xs panel p-4 mt-2 leading-relaxed">
                 {latest.content}
               </pre>
             </details>
@@ -269,9 +269,9 @@ export default async function ResumeDetailPage({ params }: { params: Promise<{ i
           {isOwner && (
             <Link
               href={`/resumes/${resume.id}/tailor`}
-              className="block border border-line rounded-lg p-4 bg-paperdim hover:border-accent hover:shadow-card transition-all"
+              className="block panel p-4 hover:bg-surface2 hover:shadow-card transition-all"
             >
-              <p className="font-display font-semibold text-sm">Tailor for a job</p>
+              <p className="text-body-sm font-semibold">Tailor for a job</p>
               <p className="text-xs text-inkmuted mt-1">
                 Paste or upload a job description to see your match score, what's missing, and where it probably belongs →
               </p>
@@ -283,7 +283,7 @@ export default async function ResumeDetailPage({ params }: { params: Promise<{ i
           <AIRewriteWidget />
 
           {isOwner && (
-            <div className="border border-line rounded-lg p-4 bg-paperdim">
+            <div className="panel p-4">
               <SectionHeading className="text-sm mb-2">Push a new version</SectionHeading>
               <NewVersionForm
                 action={boundAddVersion}
@@ -300,7 +300,7 @@ export default async function ResumeDetailPage({ params }: { params: Promise<{ i
         <SectionHeading className="text-xl mb-4">Community reviews</SectionHeading>
         <div className="space-y-4 mb-6">
           {latest.reviews.map((r) => (
-            <div key={r.id} className="border border-line rounded-lg p-4 bg-paperdim hover:border-borderHover transition-colors">
+            <div key={r.id} className="panel p-4 hover:bg-surface2 transition-colors">
               <div className="flex items-center justify-between">
                 <p className="commit-tag text-sm text-brand">@{r.reviewer.username}</p>
                 <StarDisplay value={r.overall} />
@@ -309,7 +309,7 @@ export default async function ResumeDetailPage({ params }: { params: Promise<{ i
               <div className="flex items-center gap-4 mt-2">
                 <p className="text-xs text-inkmuted">{r.helpfulCount} found this helpful</p>
                 {user && user.id !== r.reviewerId && (
-                  <form action={markReviewHelpful.bind(null, r.id, resume.id)}>
+                  <form action={markReviewHelpfulAction.bind(null, r.id, resume.id)}>
                     <button className="text-xs text-brand hover:underline">Mark helpful (+50 XP to reviewer)</button>
                   </form>
                 )}

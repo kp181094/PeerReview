@@ -7,10 +7,10 @@ function colorFor(score: number) {
 export default function ScoreBadge({ label, score }: { label: string; score: number }) {
   return (
     <div className="flex flex-col items-center gap-1">
-      <div className={`w-12 h-12 rounded-full flex items-center justify-center commit-tag font-medium ${colorFor(score)}`}>
+      <div className={`w-12 h-12 rounded-xl flex items-center justify-center num text-title font-semibold ${colorFor(score)}`}>
         {score}
       </div>
-      <span className="text-[11px] text-inkmuted">{label}</span>
+      <span className="text-micro text-textMuted">{label}</span>
     </div>
   );
 }

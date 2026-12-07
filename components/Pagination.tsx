@@ -38,14 +38,14 @@ export default function Pagination({
 
   const items = pageList(page, totalPages);
   const arrowBase =
-    "inline-flex items-center justify-center w-9 h-9 rounded-md border border-line text-sm transition-colors";
+    "inline-flex items-center justify-center w-9 h-9 panel text-sm transition-colors";
   const numBase =
     "inline-flex items-center justify-center min-w-[36px] h-9 px-2 rounded-md text-sm transition-colors";
 
   return (
     <nav className="flex items-center justify-center gap-1.5 mt-8" aria-label="Pagination">
       {page > 1 ? (
-        <Link href={hrefFor(page - 1)} aria-label="Previous page" className={`${arrowBase} hover:border-borderHover hover:bg-surface2`}>
+        <Link href={hrefFor(page - 1)} aria-label="Previous page" className={`${arrowBase} hover:bg-surface2 hover:bg-surface2`}>
           &lt;
         </Link>
       ) : (
@@ -62,14 +62,14 @@ export default function Pagination({
             {it}
           </span>
         ) : (
-          <Link key={it} href={hrefFor(it)} className={`${numBase} border border-line text-inkmuted hover:border-borderHover hover:bg-surface2 hover:text-ink`}>
+          <Link key={it} href={hrefFor(it)} className={`${numBase} bg-surface2 text-textMuted hover:bg-surface2 hover:bg-surface2 hover:text-ink`}>
             {it}
           </Link>
         )
       )}
 
       {page < totalPages ? (
-        <Link href={hrefFor(page + 1)} aria-label="Next page" className={`${arrowBase} hover:border-borderHover hover:bg-surface2`}>
+        <Link href={hrefFor(page + 1)} aria-label="Next page" className={`${arrowBase} hover:bg-surface2 hover:bg-surface2`}>
           &gt;
         </Link>
       ) : (

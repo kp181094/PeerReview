@@ -46,14 +46,14 @@ export default function ApplicationCard({
   const [pending, startTransition] = useTransition();
 
   return (
-    <div className="border border-line rounded-md bg-paperdim p-4">
+    <div className="card p-4">
       <div className="flex items-start justify-between gap-2">
         <div className="min-w-0">
-          <p className="font-medium text-sm truncate">{application.role}</p>
-          <p className="text-xs text-inkmuted truncate">{application.company}</p>
+          <p className="text-body-sm font-medium truncate">{application.role}</p>
+          <p className="text-caption text-textMuted truncate mt-0.5">{application.company}</p>
         </div>
         {application.matchScore !== null && (
-          <span className={`commit-tag text-sm font-semibold shrink-0 ${scoreColor(application.matchScore)}`}>
+          <span className={`font-mono num text-body-sm font-semibold shrink-0 ${scoreColor(application.matchScore)}`}>
             {application.matchScore}%
           </span>
         )}
@@ -97,7 +97,7 @@ export default function ApplicationCard({
               <p className="text-xs text-inkmuted mb-1">Missing keywords</p>
               <div className="flex flex-wrap gap-1">
                 {application.missingKeywords.slice(0, 8).map((k) => (
-                  <span key={k} className="commit-tag text-[10px] px-1.5 py-0.5 rounded-full diff-del">
+                  <span key={k} className="badge badge-danger h-5 px-1.5 text-[0.625rem]">
                     {k}
                   </span>
                 ))}
@@ -116,7 +116,7 @@ export default function ApplicationCard({
               placeholder="Interview notes, contacts, follow-ups…"
               className="input text-xs"
             />
-            <button className="text-xs px-2.5 py-1 rounded border border-line hover:border-accent hover:text-accent transition-colors">
+            <button className="text-micro px-2.5 py-1 rounded-md bg-surface2 hover:bg-surface3 hover:text-accent hover:text-accent transition-colors">
               Save notes
             </button>
           </form>

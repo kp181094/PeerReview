@@ -89,7 +89,7 @@ export default function BuilderForm({
     <div className="space-y-8">
       {/* Contact */}
       <section>
-        <h3 className="font-display font-semibold mb-3">Contact</h3>
+        <h3 className="text-title mb-3">Contact</h3>
         <div className="grid sm:grid-cols-2 gap-3">
           <Field label="Full name">
             <input value={data.fullName} onChange={(e) => set("fullName", e.target.value)} className="input" placeholder="Jordan Lee" />
@@ -120,7 +120,7 @@ export default function BuilderForm({
 
       {/* Summary */}
       <section>
-        <h3 className="font-display font-semibold mb-3">Summary</h3>
+        <h3 className="text-title mb-3">Summary</h3>
         <textarea
           value={data.summary}
           onChange={(e) => set("summary", e.target.value)}
@@ -132,7 +132,7 @@ export default function BuilderForm({
 
       {/* Skills */}
       <section>
-        <h3 className="font-display font-semibold mb-3">Skills</h3>
+        <h3 className="text-title mb-3">Skills</h3>
         <textarea
           value={data.skills}
           onChange={(e) => set("skills", e.target.value)}
@@ -149,7 +149,7 @@ export default function BuilderForm({
       {/* Experience */}
       <section>
         <div className="flex items-center justify-between mb-3">
-          <h3 className="font-display font-semibold">Experience</h3>
+          <h3 className="text-title">Experience</h3>
           <button
             type="button"
             onClick={() => set("experience", [...data.experience, emptyExperience()])}
@@ -160,7 +160,7 @@ export default function BuilderForm({
         </div>
         <div className="space-y-4">
           {data.experience.map((exp) => (
-            <div key={exp.id} className="border border-line rounded-md p-3 bg-surface2">
+            <div key={exp.id} className="panel p-3 bg-surface2">
               <div className="flex justify-between items-start mb-2">
                 <div className="grid sm:grid-cols-2 gap-2 flex-1">
                   <input value={exp.role} onChange={(e) => updateExperience(exp.id, { role: e.target.value })} placeholder="Role" className="input text-sm py-1.5" />
@@ -183,7 +183,7 @@ export default function BuilderForm({
       {/* Projects */}
       <section>
         <div className="flex items-center justify-between mb-3">
-          <h3 className="font-display font-semibold">Projects</h3>
+          <h3 className="text-title">Projects</h3>
           <button
             type="button"
             onClick={() => set("projects", [...data.projects, emptyProject()])}
@@ -194,7 +194,7 @@ export default function BuilderForm({
         </div>
         <div className="space-y-4">
           {data.projects.map((proj) => (
-            <div key={proj.id} className="border border-line rounded-md p-3 bg-surface2">
+            <div key={proj.id} className="panel p-3 bg-surface2">
               <div className="flex justify-between items-start mb-2">
                 <div className="grid sm:grid-cols-3 gap-2 flex-1">
                   <input value={proj.name} onChange={(e) => updateProject(proj.id, { name: e.target.value })} placeholder="Project name" className="input text-sm py-1.5" />
@@ -219,7 +219,7 @@ export default function BuilderForm({
       {/* Education */}
       <section>
         <div className="flex items-center justify-between mb-3">
-          <h3 className="font-display font-semibold">Education</h3>
+          <h3 className="text-title">Education</h3>
           <button
             type="button"
             onClick={() => set("education", [...data.education, emptyEducation()])}
@@ -230,7 +230,7 @@ export default function BuilderForm({
         </div>
         <div className="space-y-4">
           {data.education.map((edu) => (
-            <div key={edu.id} className="border border-line rounded-md p-3 bg-surface2">
+            <div key={edu.id} className="panel p-3 bg-surface2">
               <div className="flex justify-between items-start mb-2">
                 <div className="grid sm:grid-cols-2 gap-2 flex-1">
                   <input value={edu.school} onChange={(e) => updateEducation(edu.id, { school: e.target.value })} placeholder="School" className="input text-sm py-1.5" />

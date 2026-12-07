@@ -4,7 +4,7 @@ export default function PrivacyPage() {
   return (
     <div className="max-w-2xl mx-auto px-5 py-16">
       <p className="commit-tag text-textFaint mb-2">Last updated: {new Date().toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric" })}</p>
-      <h1 className="font-display text-3xl font-semibold mb-6">Privacy Policy</h1>
+      <h1 className="text-display-md mb-6">Privacy Policy</h1>
 
       <div className="space-y-6 text-sm text-inkmuted leading-relaxed">
         <p>
@@ -57,7 +57,7 @@ export default function PrivacyPage() {
           top of this page.
         </Section>
 
-        <p className="text-xs text-textFaint border-t border-line pt-6 mt-8">
+        <p className="text-xs text-textFaint shadow-[inset_0_1px_0_0_rgba(255,255,255,0.06)] pt-6 mt-8">
           This is an accurate, good-faith description of current data practices for a small
           independent product — it isn't a substitute for advice from a qualified lawyer,
           especially if you're subject to GDPR, CCPA, or similar regulations.
@@ -70,7 +70,7 @@ export default function PrivacyPage() {
 function Section({ title, children }: { title: string; children: React.ReactNode }) {
   return (
     <section>
-      <h2 className="font-display text-base font-semibold text-text mb-1.5">{title}</h2>
+      <h2 className="text-title text-text mb-1.5">{title}</h2>
       <div>{children}</div>
     </section>
   );

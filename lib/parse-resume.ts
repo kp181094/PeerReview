@@ -80,7 +80,12 @@ export async function docxToSafeHtml(buffer: Buffer): Promise<string> {
   const { value: rawHtml } = await mammoth.convertToHtml({ buffer });
 
   const sanitizeMod = await import("sanitize-html");
-  const sanitizeHtml = (sanitizeMod as unknown as { default?: typeof sanitizeMod }).default ?? sanitizeMod;
+  // ESM/CJS interop: depending on the bundler this resolves to the namespace
+  // object (callable on `.default`) or straight to the CJS export (callable
+  // itself). Narrowing back to the module's own type keeps the call site typed
+  // instead of falling through to the non-callable union of both shapes.
+  type SanitizeFn = (typeof sanitizeMod)["default"];
+  const sanitizeHtml: SanitizeFn = sanitizeMod.default ?? (sanitizeMod as unknown as SanitizeFn);
 
   return sanitizeHtml(rawHtml, {
     allowedTags: [

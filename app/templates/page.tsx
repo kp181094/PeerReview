@@ -12,16 +12,17 @@ export default async function TemplatesPage() {
   const plan = getPlanConfig(tier);
 
   return (
-    <div className="max-w-6xl mx-auto px-5 py-10">
-      <h1 className="font-display text-3xl font-semibold mb-1">Build a resume from a template</h1>
-      <p className="text-inkmuted text-sm mb-2 max-w-xl">
+    <div className="max-w-6xl mx-auto px-5 py-12">
+      <p className="eyebrow">Templates</p>
+      <h1 className="text-display-md mt-2.5">Build a resume from a template</h1>
+      <p className="text-body text-textMuted mt-3 max-w-xl">
         Pick a layout, fill in your details, and watch the PDF update as you type. Download it
         when it looks right, or save it into PeerReview to get it reviewed too.
       </p>
-      <p className="text-xs text-textFaint mb-8">
+      <p className="text-caption text-textFaint mt-4 mb-9">
         Your {plan.name} plan unlocks {plan.templateAccess} of {TEMPLATES.length} templates.{" "}
         {tier !== "LIFETIME" && (
-          <Link href="/pricing" className="text-accent-light hover:underline">Get all of them for ₹99 →</Link>
+          <Link href="/pricing" className="text-signal hover:text-signal-strong font-medium">Get all of them for ₹99 &rarr;</Link>
         )}
       </p>
 

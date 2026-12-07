@@ -25,7 +25,7 @@ export default function VersionSelect({
     <select
       defaultValue={selected}
       onChange={(e) => handleChange(e.target.value)}
-      className="border border-line rounded py-1.5 px-2 text-sm bg-paperdim commit-tag"
+      className="input h-9 w-auto font-mono text-caption"
     >
       {resume.versions.map((v) => (
         <option key={v.id} value={v.id}>

@@ -35,15 +35,15 @@ export default function InterviewPrepWidget({ versionId }: { versionId: string }
   }
 
   return (
-    <div className="border border-line rounded-md p-4 bg-paperdim">
-      <h3 className="font-display font-semibold mb-1">Interview prep</h3>
+    <div className="panel p-4">
+      <h3 className="text-title mb-1">Interview prep</h3>
       <p className="text-xs text-inkmuted mb-3">Likely questions based on what&apos;s actually on this resume.</p>
 
       {!questions && (
         <button
           onClick={generate}
           disabled={loading}
-          className="text-sm px-3 py-1.5 rounded-md bg-accent-gradient text-bg font-medium hover:opacity-90 transition-opacity disabled:opacity-50"
+          className="btn btn-primary btn-sm"
         >
           {loading ? "Generating…" : "Generate questions"}
         </button>

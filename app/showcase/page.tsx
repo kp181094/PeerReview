@@ -62,11 +62,9 @@ export default async function ShowcasePage({
   return (
     <div className="max-w-6xl mx-auto px-5 py-14">
       <div className="mb-8">
-        <p className="commit-tag text-xs text-textFaint mb-2 tracking-wide uppercase">Showcase</p>
-        <h1 className="font-display text-4xl font-semibold bg-accent-gradient bg-clip-text text-transparent inline-block">
-          Resume showcase
-        </h1>
-        <p className="text-inkmuted text-sm mt-2 max-w-xl">
+        <p className="eyebrow">Showcase</p>
+        <h1 className="text-display-md sm:text-display-lg mt-2.5">Resume showcase</h1>
+        <p className="text-body text-textMuted mt-3 max-w-xl">
           The highest-rated public resumes on PeerReview, ranked by community and AI feedback.
           Study what works — click any card to see the full resume and reviews.
         </p>
@@ -83,13 +81,13 @@ export default async function ShowcasePage({
         />
         <button
           type="submit"
-          className="shrink-0 rounded-md border border-line bg-surface2 px-4 text-sm font-medium hover:border-borderHover hover:bg-surface3 transition-colors"
+          className="btn btn-secondary shrink-0"
         >
           Search
         </button>
       </form>
 
-      <p className="text-xs text-textFaint mb-8">
+      <p className="text-caption text-textFaint mb-8">
         {q ? (
           <>
             {totalCount} result{totalCount === 1 ? "" : "s"} for &ldquo;{q}&rdquo; ·{" "}
@@ -105,7 +103,7 @@ export default async function ShowcasePage({
       </p>
 
       {resumes.length === 0 ? (
-        <p className="text-sm text-inkmuted">
+        <p className="panel px-6 py-14 text-center text-body-sm text-textMuted">
           {q
             ? "No resumes match your search."
             : page === 1

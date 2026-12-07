@@ -258,3 +258,16 @@ export async function addVersion(
   revalidatePath(`/resumes/${resumeId}`);
   return { success: true };
 }
+
+/**
+ * Form-action wrapper for `markReviewHelpful`.
+ *
+ * A `<form action>` handler must resolve to void, while `markReviewHelpful`
+ * returns an ActionResult so callers that can render an error (the client
+ * forms) still get one. On the resume page the vote is fire-and-forget: the
+ * only failure modes are a stale review id or a self-vote, both of which the
+ * revalidated page already reflects by leaving the count unchanged.
+ */
+export async function markReviewHelpfulAction(reviewId: string, resumeId: string): Promise<void> {
+  await markReviewHelpful(reviewId, resumeId);
+}
